@@ -1,0 +1,177 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Uniform Lower Bound R_n >= 12583/25000 and C_42 >= 12583/25000 for Turan's Pure Power Sum Constant"
+  description: >-
+    Self-contained Lean 4.36.0 + Mathlib v4.36.0 formalization establishing the
+    uniform lower bound R_n >= 12583 / 25000 = 0.50332 for every integer n >= 1 and
+    the asymptotic constant bound C_42 := limsup_{n -> infty} R_n >= 12583 / 25000
+    for Turan's pure power sum problem (Erdos Problem #519,
+    teorth/optimizationproblems constant 42a), improving previously recorded
+    lower bounds including 1/2 (Biro 1994), > 1/2 (Biro 2000), (1/2 + 2^(-4096))*
+    (Pinho 2026), 501/1000 = 0.501* (Huang 2026), 401/800 = 0.50125* (Feng 2026),
+    and 251/500 = 0.502* (Eriksson 2026). The proof combines Biro's summed Newton identities (N1 and N2),
+    first-escape angle extraction at threshold pi/4 (r = 1/sqrt(2)), an
+    elementary rational harmonic bound on 1/k at alpha = 2/3, eps = 3/10,
+    m = 19, Pythagorean and second-moment bounds on the pre-escape weights, an
+    per-slab outer-arc exclusion (checkOuterArc, forcing |Im(y)| <= 44/100),
+    four box-refutation rules (Rule 0 slack: 1,063; Rule 1 |w_0|: 1,207;
+    Rule 2 disk disjointness: 10,899; Rule 3 separating hyperplane: 65,354),
+    and a 48-slab, 78,523-cell cover across 186 Slab*Part* certificate modules
+    verified in exact 10^-12 fixed-point integer arithmetic via decide +kernel
+    inside the Lean 4.36.0 kernel using only standard axioms
+    [propext, Classical.choice, Quot.sound].
+  authors:
+    - "G. Du"
+  license: "CC-BY-NC-SA-4.0"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CV"
+    - "math.CA"
+  msc2020:
+    - "11J54"
+    - "11M99"
+    - "30C15"
+
+sources:
+  - title: "Some further estimates concerning sums of powers of complex numbers"
+    authors:
+      - "F. V. Atkinson"
+    id: "doi:10.1007/bf01894581"
+    type: "paper"
+    location: "Acta Mathematica Academiae Scientiarum Hungaricae 20 (1969), 193-210"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Early published lower bound C_42 >= pi/8."
+  - title: "On a problem of Turan concerning sums of powers of complex numbers"
+    authors:
+      - "Andras Biro"
+    id: "doi:10.1007/bf01875148"
+    type: "paper"
+    location: "Acta Mathematica Hungarica 65 (1994), no. 3, 209-216"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Proves the classical uniform lower bound R_n >= 1/2 and C_42 >= 1/2."
+  - title: "An improved estimate in a power sum problem of Turan"
+    authors:
+      - "Andras Biro"
+    id: "doi:10.1016/s0019-3577(00)80003-8"
+    type: "paper"
+    location: "Indagationes Mathematicae (N.S.) 11 (2000), no. 3, 343-358"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: "Introduces the first-escape summed Newton identity method proving C_42 > 1/2."
+  - title: "An explicit value for Biro's strict lower bound: C_42 >= 1/2 + 2^(-4096)"
+    authors:
+      - "Ricardo Pinho"
+    id: "https://github.com/rpinho/math-certificates/tree/36325fade4b73afb787c37ee8cc4c90ae4adf856/c42/biro-explicit-lower"
+    type: "other"
+    location: "https://github.com/rpinho/math-certificates/tree/36325fade4b73afb787c37ee8cc4c90ae4adf856/c42/biro-explicit-lower"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Makes Biro's (2000) strict lower bound explicit at 1/2 + 2^(-4096)* ([Pin26c])."
+  - title: "An explicit uniform lower bound in Turan's pure power sum problem"
+    authors:
+      - "Jinhao Huang"
+    id: "doi:10.5281/zenodo.24502737"
+    type: "other"
+    location: "https://doi.org/10.5281/zenodo.24502737"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Establishes the explicit uniform lower bound R_n > 501/1000 and
+      C_42 >= 501/1000* ([C42rev26]) via first-escape Newton-identity disk
+      exclusions.
+  - title: "Turan pure power sum constant"
+    authors:
+      - "Kairui Feng"
+    id: "https://github.com/kelvinfkr/tao-42a-certificate-20261207/tree/ab365c987892febf4e99df687f07e6723104c7a4"
+    type: "other"
+    location: "https://github.com/kelvinfkr/tao-42a-certificate-20261207/tree/ab365c987892febf4e99df687f07e6723104c7a4"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Prior tabulated lower bound R_n > 401/800 and C_42 >= 401/800 =
+      0.50125* ([Feng2026c42]) on teorth/optimizationproblems constant 42a.
+  - title: "Unconditional Lower Bound R_n > 251/500 = 0.502 for Turan's Pure Power Sum Constant (C_42 / Erdos #519)"
+    authors:
+      - "Lluis Eriksson"
+    id: "https://github.com/lluiseriksson/turan-power-sum-c42/tree/25309a9fb872e7a400c4d34bc46eea1e8110d04d"
+    type: "other"
+    location: "https://github.com/lluiseriksson/turan-power-sum-c42/tree/25309a9fb872e7a400c4d34bc46eea1e8110d04d"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Prior tabulated candidate lower bound R_n > 251/500 = 0.502*
+      ([Eri42a2026]) with standalone Lean 4.36.0 finite-certificate proofs.
+  - title: "Optimization Problems: Constant 42a (Turan's pure power sum constant)"
+    contributors:
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/42a.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/42a.md"
+    relationship: "background"
+    note: "Public problem table defining R_n and C_42 (Erdos Problem #519)."
+
+related_formalizations:
+  - id: "https://github.com/lluiseriksson/turan-power-sum-c42/tree/25309a9fb872e7a400c4d34bc46eea1e8110d04d"
+    relationship: "independent"
+    note: >-
+      Standalone Lean 4.36.0 finite box-certificate proofs for R_n > 251/500 = 0.502
+      ([Eri42a2026]); in that work the analytic reduction to the finite box is
+      in the paper rather than formalized in Lean.
+
+status:
+  scope: >-
+    Complete formal proof of C42a.c42a_turan_lower_bound on Mathlib v4.36.0
+    using only [propext, Classical.choice, Quot.sound], with zero sorry in
+    the proof development (excluding the Comparator placeholder in Challenge.lean).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "C42a.c42a_turan_lower_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        Offline branch-and-bound search constructed the 48-slab, 78,523-cell
+        dyadic box cover outside Lean; separately, AI-assisted Lean 4.36.0
+        formalization and tactic synthesis proved Biro summed Newton
+        identities, first-escape angle and moment bounds, complex disk
+        exclusions (checkOuterArc and Rules 0-3), fixed-point interval soundness,
+        and 186-module decide +kernel cover assembly.
+
+fidelity:
+  divergences: >-
+    No hidden hypotheses relative to the standard definition of R_n and C_42
+    in Biro (1994, 2000) and teorth/optimizationproblems constants/42a.md.
+    Challenge.lean encodes powerSum, maxPowerSum, turanR, and turanC42 directly
+    over Fin n -> Complex with standard Mathlib definitions.
+    Limitation: the proved lower bound C_42 >= 12583/25000 = 0.50332 remains well
+    below the tabulated candidate asymptotic upper bound 0.6863607438* ([C42rev26])
+    and does not determine the exact
+    value of C_42.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    Machine-checked in Lean 4.36.0 under standard axioms only; no independent
+    human or third-party referee report accompanies this formalization.
