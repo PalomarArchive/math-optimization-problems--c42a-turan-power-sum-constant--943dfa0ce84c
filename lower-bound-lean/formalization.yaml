@@ -4,24 +4,19 @@ version: "v0.4"
 project:
   name: "Uniform Lower Bound R_n >= 12583/25000 and C_42 >= 12583/25000 for Turan's Pure Power Sum Constant"
   description: >-
-    Self-contained Lean 4.36.0 + Mathlib v4.36.0 formalization establishing the
-    uniform lower bound R_n >= 12583 / 25000 = 0.50332 for every integer n >= 1 and
-    the asymptotic constant bound C_42 := limsup_{n -> infty} R_n >= 12583 / 25000
-    for Turan's pure power sum problem (Erdos Problem #519,
-    teorth/optimizationproblems constant 42a), improving previously recorded
-    lower bounds including 1/2 (Biro 1994), > 1/2 (Biro 2000), (1/2 + 2^(-4096))*
-    (Pinho 2026), 501/1000 = 0.501* (Huang 2026), 401/800 = 0.50125* (Feng 2026),
-    and 251/500 = 0.502* (Eriksson 2026). The proof combines Biro's summed Newton identities (N1 and N2),
-    first-escape angle extraction at threshold pi/4 (r = 1/sqrt(2)), an
-    elementary rational harmonic bound on 1/k at alpha = 2/3, eps = 3/10,
-    m = 19, Pythagorean and second-moment bounds on the pre-escape weights, an
-    per-slab outer-arc exclusion (checkOuterArc, forcing |Im(y)| <= 44/100),
-    four box-refutation rules (Rule 0 slack: 1,063; Rule 1 |w_0|: 1,207;
-    Rule 2 disk disjointness: 10,899; Rule 3 separating hyperplane: 65,354),
-    and a 48-slab, 78,523-cell cover across 186 Slab*Part* certificate modules
-    verified in exact 10^-12 fixed-point integer arithmetic via decide +kernel
-    inside the Lean 4.36.0 kernel using only standard axioms
-    [propext, Classical.choice, Quot.sound].
+    Lean 4.36.0 + Mathlib v4.36.0 formalization proving the uniform lower bound
+    R_n >= 12583 / 25000 = 0.50332 for every integer n >= 1 and the asymptotic
+    bound C_42 := limsup_{n -> infty} R_n >= 12583 / 25000 for Turan's pure
+    power sum problem (Erdos Problem #519, teorth/optimizationproblems constant
+    42a). The proof combines Biro's summed Newton identities (N1 and N2),
+    first-escape extraction at angle pi/4 (r = 1/sqrt(2)), a rational harmonic
+    comparison (alpha = 2/3, eps = 3/10, cutoff m = 19), pre-escape Pythagorean
+    and second-moment bounds, a per-slab outer-arc exclusion (checkOuterArc,
+    forcing |Im(y)| <= 44/100), four box-refutation rules (Rules 0-3), and a
+    48-slab, 78,523-cell cover across 186 Slab*Part* certificate modules
+    verified in integer arithmetic at scale 10^12 (soundness proved in Mathlib)
+    via decide +kernel. Uses only standard axioms [propext, Classical.choice,
+    Quot.sound].
   authors:
     - "G. Du"
   license: "CC-BY-NC-SA-4.0"
@@ -85,8 +80,10 @@ sources:
     author_endorsement: "not-contacted"
     note: >-
       Establishes the explicit uniform lower bound R_n > 501/1000 and
-      C_42 >= 501/1000* ([C42rev26]) via first-escape Newton-identity disk
-      exclusions.
+      C_42 >= 501/1000* ([C42rev26] lower-bound material) via first-escape
+      Newton-identity disk exclusions. (The [C42rev26] record also includes a
+      separate candidate upper bound 0.6863607438*, later refined to
+      0.68636074237* by [NW2026-42a].)
   - title: "Turan pure power sum constant"
     authors:
       - "Kairui Feng"
@@ -129,9 +126,10 @@ related_formalizations:
 
 status:
   scope: >-
-    Complete formal proof of C42a.c42a_turan_lower_bound on Mathlib v4.36.0
-    using only [propext, Classical.choice, Quot.sound], with zero sorry in
-    the proof development (excluding the Comparator placeholder in Challenge.lean).
+    Proves C42a.c42a_turan_lower_bound on Mathlib v4.36.0 using only standard
+    axioms [propext, Classical.choice, Quot.sound]. The proof development
+    contains no unresolved placeholders (excluding the Comparator placeholder
+    sorry in Challenge.lean).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -153,25 +151,22 @@ automation:
     - method: "agent"
       prompting_notes: >-
         Offline branch-and-bound search constructed the 48-slab, 78,523-cell
-        dyadic box cover outside Lean; separately, AI-assisted Lean 4.36.0
-        formalization and tactic synthesis proved Biro summed Newton
-        identities, first-escape angle and moment bounds, complex disk
-        exclusions (checkOuterArc and Rules 0-3), fixed-point interval soundness,
-        and 186-module decide +kernel cover assembly.
+        dyadic box cover outside Lean; AI-assisted Lean 4.36.0 formalization
+        proved the analytic reductions, interval soundness, and decide +kernel
+        cover assembly.
 
 fidelity:
   divergences: >-
-    No hidden hypotheses relative to the standard definition of R_n and C_42
-    in Biro (1994, 2000) and teorth/optimizationproblems constants/42a.md.
-    Challenge.lean encodes powerSum, maxPowerSum, turanR, and turanC42 directly
-    over Fin n -> Complex with standard Mathlib definitions.
-    Limitation: the proved lower bound C_42 >= 12583/25000 = 0.50332 remains well
-    below the tabulated candidate asymptotic upper bound 0.6863607438* ([C42rev26])
-    and does not determine the exact
-    value of C_42.
+    Matches the standard definition of R_n and C_42 in Biro (1994, 2000) and
+    teorth/optimizationproblems constants/42a.md, with no extra hypotheses.
+    Challenge.lean encodes turanR using sInf rather than min; for each fixed
+    n >= 1 the normalized tuple set {z in C^n : max_i |z_i| = 1} is compact and
+    nonempty and the objective is continuous, so the infimum agrees with the
+    minimum. The degenerate case n = 0 is excluded by the guard 1 <= n.
+    The exact value of C_42 remains open (tabulated candidate upper bound
+    0.68636074237*, [NW2026-42a]).
 
 review:
   status: "unreviewed"
   notes: >-
-    Machine-checked in Lean 4.36.0 under standard axioms only; no independent
-    human or third-party referee report accompanies this formalization.
+    Built and checked in Lean 4.36.0 under standard axioms only.
