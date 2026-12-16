@@ -14,8 +14,10 @@ project:
     and second-moment bounds, a per-slab outer-arc exclusion (checkOuterArc,
     forcing |Im(y)| <= 44/100), four box-refutation rules (Rules 0-3), and a
     48-slab, 78,523-cell cover across 186 Slab*Part* certificate modules
-    verified in integer arithmetic at scale 10^12 (soundness proved in Mathlib)
-    via decide +kernel. Uses only standard axioms [propext, Classical.choice,
+    verified in integer arithmetic at scale 10^12 (with enclosure soundness
+    lemmas for multiplication, positive division, and square roots proved in
+    this project's FixedPointCore and IntervalChecksAndMem modules using
+    Mathlib) via decide +kernel. Uses only standard axioms [propext, Classical.choice,
     Quot.sound].
   authors:
     - "G. Du"
