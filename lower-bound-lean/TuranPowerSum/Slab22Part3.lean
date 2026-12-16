@@ -1,6 +1,7 @@
 module
 
 public import TuranPowerSum.CoverCertOps
+import TuranPowerSum.Slab25Part2
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
 public import TuranPowerSum.EscapePrefix
+import TuranPowerSum.Slab46Part1
 
 
 @[expose] public section
